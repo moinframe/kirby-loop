@@ -3623,26 +3623,28 @@ function es(e) {
 	return (/* @__PURE__ */ new Date(e * 1e3)).toISOString();
 }
 // src/composables/decodeHTMLEntities.ts
-function ts(e) {
-	let t = {
-		"&amp;": "&",
-		"&lt;": "<",
-		"&gt;": ">",
-		"&quot;": "\"",
-		"&#x27;": "'",
-		"&#x2F;": "/",
-		"&#x60;": "`",
-		"&#x3D;": "="
-	};
-	return e.replace(/&[#\w]+;/g, (e) => t[e] || e);
+var ts = {
+	amp: "&",
+	lt: "<",
+	gt: ">",
+	quot: "\"",
+	apos: "'",
+	nbsp: "\xA0"
+};
+function ns(e) {
+	return e.replace(/&(?:#(\d+)|#x([\da-f]+)|([a-z]+));/gi, (e, t, n, r) => {
+		if (r !== void 0) return ts[r.toLowerCase()] ?? e;
+		let i = t === void 0 ? Number.parseInt(n, 16) : Number.parseInt(t, 10);
+		return i > 0 && i <= 1114111 ? String.fromCodePoint(i) : e;
+	});
 }
 // src/lib/Reply.svelte
-var ns = /* @__PURE__ */ K("<article class=\"reply svelte-1hcwekv\"><!> <div class=\"reply__content svelte-1hcwekv\"><header class=\"svelte-1hcwekv\"><strong> </strong> <time class=\"svelte-1hcwekv\"> </time></header> <div class=\"reply__text svelte-1hcwekv\"> </div></div></article>"), rs = {
+var rs = /* @__PURE__ */ K("<article class=\"reply svelte-1hcwekv\"><!> <div class=\"reply__content svelte-1hcwekv\"><header class=\"svelte-1hcwekv\"><strong> </strong> <time class=\"svelte-1hcwekv\"> </time></header> <div class=\"reply__text svelte-1hcwekv\"> </div></div></article>"), is = {
 	hash: "svelte-1hcwekv",
 	code: ".reply.svelte-1hcwekv {gap:var(--reply-gap);flex-direction:row;align-items:start;display:flex;}.reply__content.svelte-1hcwekv {padding:var(--reply-content-padding);background-color:var(--reply-content-background);border-radius:var(--reply-content-border-radius);}.reply__content.svelte-1hcwekv header:where(.svelte-1hcwekv) {gap:var(--reply-header-gap);margin-bottom:var(--reply-header-margin-bottom);justify-content:flex-start;align-items:center;display:flex;}.reply__content.svelte-1hcwekv header:where(.svelte-1hcwekv) time:where(.svelte-1hcwekv) {font-size:var(--reply-timestamp-font-size);color:var(--reply-timestamp-color);}\n\n@media (prefers-color-scheme: dark) {.reply__content.svelte-1hcwekv {background-color:var(--reply-content-background-dark);}\n}.reply__text.svelte-1hcwekv {white-space:pre-line;}"
 };
-function is(e, t) {
-	Ge(t, !1), ja(e, rs);
+function as(e, t) {
+	Ge(t, !1), ja(e, is);
 	let n = X(t, "reply", 12);
 	var r = {
 		get reply() {
@@ -3653,7 +3655,7 @@ function is(e, t) {
 		}
 	};
 	Ja();
-	var i = ns(), a = W(i);
+	var i = rs(), a = W(i);
 	{
 		let e = /* @__PURE__ */ gt(() => (U(n()), H(() => n().author.substring(0, 1))));
 		Qo(a, { get initials() {
@@ -3667,21 +3669,21 @@ function is(e, t) {
 		Y(i, "data-id", (U(n()), H(() => n().id))), Y(i, "aria-label", `${e ?? ""} ${U(n()), H(() => n().author) ?? ""}: ${t ?? ""}`), J(l, (U(n()), H(() => n().author))), Y(u, "datetime", r), Y(u, "title", a), J(d, o), J(f, s);
 	}, [
 		() => (U(Q), H(() => Q("ui.reply.aria.label", "Reply by"))),
-		() => (U(ts), U(n()), H(() => ts(n().comment))),
+		() => (U(ns), U(n()), H(() => ns(n().comment))),
 		() => (U(es), U(n()), H(() => es(n().timestamp))),
 		() => (U($o), U(n()), H(() => $o(n().timestamp, !1))),
 		() => (U($o), U(n()), H(() => $o(n().timestamp))),
-		() => (U(ts), U(n()), H(() => ts(n().comment)))
+		() => (U(ns), U(n()), H(() => ns(n().comment)))
 	]), q(e, i), Ke(r);
 }
-io(is, { reply: {} }, [], [], { mode: "open" });
+io(as, { reply: {} }, [], [], { mode: "open" });
 // src/lib/Comment.svelte
-var as = /* @__PURE__ */ K("<li><!></li>"), os = /* @__PURE__ */ K("<ul class=\"comment__replies svelte-mz3hj0\"></ul>"), ss = /* @__PURE__ */ K("<!> <!>", 1), cs = /* @__PURE__ */ K("<div class=\"buttons svelte-mz3hj0\"><!></div>"), ls = /* @__PURE__ */ K("<details><summary class=\"comment__header svelte-mz3hj0\"><!> <div class=\"comment__content svelte-mz3hj0\"><header class=\"svelte-mz3hj0\"><strong> </strong> <time class=\"svelte-mz3hj0\"> </time></header> <div class=\"comment__text svelte-mz3hj0\"> </div></div> <!></summary> <!> <footer class=\"svelte-mz3hj0\"><!></footer></details>"), us = {
+var os = /* @__PURE__ */ K("<li><!></li>"), ss = /* @__PURE__ */ K("<ul class=\"comment__replies svelte-mz3hj0\"></ul>"), cs = /* @__PURE__ */ K("<!> <!>", 1), ls = /* @__PURE__ */ K("<div class=\"buttons svelte-mz3hj0\"><!></div>"), us = /* @__PURE__ */ K("<details><summary class=\"comment__header svelte-mz3hj0\"><!> <div class=\"comment__content svelte-mz3hj0\"><header class=\"svelte-mz3hj0\"><strong> </strong> <time class=\"svelte-mz3hj0\"> </time></header> <div class=\"comment__text svelte-mz3hj0\"> </div></div> <!></summary> <!> <footer class=\"svelte-mz3hj0\"><!></footer></details>"), ds = {
 	hash: "svelte-mz3hj0",
 	code: ".comment.svelte-mz3hj0 {--loop-marker-background: var(--comment-marker-background);--loop-marker-color: var(--comment-marker-color);--marker-size: var(--comment-avatar-size);position:relative;}.comment.svelte-mz3hj0 > :where(.svelte-mz3hj0) {z-index:1;position:relative;}.comment.svelte-mz3hj0:after {content:\"\";left:var(--comment-line-offset);width:var(--comment-line-width);background-color:var(--comment-line-background);z-index:0;height:calc(100% - 4rem);position:absolute;top:1.5rem;}.comment.svelte-mz3hj0:not([open]):after {height:calc(100% - 2.75rem);}.comment__header.svelte-mz3hj0 {font-size:var(--comment-header-font-size);padding:var(--comment-header-padding);gap:var(--comment-header-gap);cursor:pointer;border-radius:var(--comment-header-border-radius);display:flex;}.comment__header.svelte-mz3hj0:focus-visible {outline:2px solid var(--comment-header-outline-color);outline-offset:var(--comment-header-outline-offset);}.comment__header.svelte-mz3hj0 .comment__replies-count {bottom:0;left:var(--space-s);min-width:var(--comment-avatar-size);position:absolute;}.comment__header.svelte-mz3hj0 header:where(.svelte-mz3hj0) {gap:var(--comment-author-gap);margin-bottom:var(--comment-author-margin-bottom);justify-content:flex-start;align-items:center;display:flex;}.comment__header.svelte-mz3hj0 header:where(.svelte-mz3hj0) time:where(.svelte-mz3hj0) {font-size:var(--comment-timestamp-font-size);color:var(--comment-timestamp-color);}.comment__header.svelte-mz3hj0 .comment__content:where(.svelte-mz3hj0) {padding:var(--comment-content-padding);background-color:var(--comment-content-background);border-radius:var(--comment-content-border-radius);flex:1;}\n\n@media (prefers-color-scheme: dark) {.comment__header.svelte-mz3hj0 .comment__content:where(.svelte-mz3hj0) {background-color:var(--comment-content-background-dark);}\n}.comment__header.svelte-mz3hj0 .comment__text:where(.svelte-mz3hj0) {white-space:pre-line;}.comment__replies.svelte-mz3hj0 {padding:var(--comment-replies-padding);gap:var(--comment-replies-gap);flex-direction:column;margin:0;list-style:none;display:flex;}footer.svelte-mz3hj0 {gap:var(--comment-footer-gap);padding:var(--comment-footer-padding);flex-direction:column;display:flex;}footer.svelte-mz3hj0 .buttons:where(.svelte-mz3hj0) {gap:var(--comment-buttons-gap);align-items:flex-end;display:flex;}.is-hidden.svelte-mz3hj0 {display:none;}"
 };
-function ds(e, t) {
-	Ge(t, !0), ja(e, us);
+function fs(e, t) {
+	Ge(t, !0), ja(e, ds);
 	let n = X(t, "comment", 7), r = X(t, "scrollIntoView", 7), i = X(t, "handleSubmit", 7), a = X(t, "cancel", 7), o = /* @__PURE__ */ A(!1), s = /* @__PURE__ */ A(Ir(H(() => n().replies?.length > 0 && !Z.showResolvedOnly)));
 	var c = {
 		get comment() {
@@ -3708,7 +3710,7 @@ function ds(e, t) {
 		set cancel(e) {
 			a(e), I();
 		}
-	}, l = ls();
+	}, l = us();
 	let u;
 	var d = W(l), f = W(d);
 	{
@@ -3759,10 +3761,10 @@ function ds(e, t) {
 		V(s) || e(x);
 	}), D(d);
 	var ee = G(d, 2), S = (e) => {
-		var t = os();
+		var t = ss();
 		Ca(t, 21, () => n().replies, (e) => e.id, (e, t) => {
-			var n = as();
-			is(W(n), { get reply() {
+			var n = os();
+			as(W(n), { get reply() {
 				return V(t);
 			} }), D(n), q(e, n);
 		}), D(t), q(e, t);
@@ -3783,8 +3785,8 @@ function ds(e, t) {
 			}
 		});
 	}, C = (e) => {
-		var t = cs(), r = W(t), i = (e) => {
-			var t = ss(), r = Kr(t);
+		var t = ls(), r = W(t), i = (e) => {
+			var t = cs(), r = Kr(t);
 			$(r, {
 				style: "button--solid",
 				onclick: () => j(o, !0),
@@ -3824,35 +3826,35 @@ function ds(e, t) {
 		Y(l, "id", `comment-${n().id ?? ""}`), u = Ma(l, 1, `comment comment--${n().status ?? ""}`, "svelte-mz3hj0", u, { "comment--current": Z.currentCommentId === n().id }), Y(d, "aria-label", `${e ?? ""} ${n().author ?? ""}: ${t ?? ""}`), J(g, n().author), Y(_, "datetime", r), Y(_, "title", i), J(v, a), J(y, o);
 	}, [
 		() => Q("ui.comment.summary.aria.label", "Comment by"),
-		() => ts(n().comment),
+		() => ns(n().comment),
 		() => es(n().timestamp),
 		() => $o(n().timestamp, !1),
 		() => $o(n().timestamp),
-		() => ts(n().comment)
+		() => ns(n().comment)
 	]), qa("open", "toggle", l, (e) => j(s, e), () => V(s)), q(e, l), Ke(c);
 }
-io(ds, {
+io(fs, {
 	comment: {},
 	scrollIntoView: {},
 	handleSubmit: {},
 	cancel: {}
 }, [], [], { mode: "open" });
 // src/lib/Icon/IconSettings.svelte
-var fs = /* @__PURE__ */ Ki("<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\" focusable=\"false\" class=\"svelte-1pd6b7x\"><path d=\"M12 15C13.6569 15 15 13.6569 15 12C15 10.3431 13.6569 9 12 9C10.3431 9 9 10.3431 9 12C9 13.6569 10.3431 15 12 15Z\" stroke=\"currentColor\" stroke-width=\"1.5\"></path><path d=\"M13.7654 2.15224C13.3978 2 12.9319 2 12 2C11.0681 2 10.6022 2 10.2346 2.15224C9.74457 2.35523 9.35522 2.74458 9.15223 3.23463C9.05957 3.45834 9.0233 3.7185 9.00911 4.09799C8.98826 4.65568 8.70226 5.17189 8.21894 5.45093C7.73564 5.72996 7.14559 5.71954 6.65219 5.45876C6.31645 5.2813 6.07301 5.18262 5.83294 5.15102C5.30704 5.08178 4.77518 5.22429 4.35436 5.5472C4.03874 5.78938 3.80577 6.1929 3.33983 6.99993C2.87389 7.80697 2.64092 8.21048 2.58899 8.60491C2.51976 9.1308 2.66227 9.66266 2.98518 10.0835C3.13256 10.2756 3.3397 10.437 3.66119 10.639C4.1338 10.936 4.43789 11.4419 4.43786 12C4.43783 12.5581 4.13375 13.0639 3.66118 13.3608C3.33965 13.5629 3.13248 13.7244 2.98508 13.9165C2.66217 14.3373 2.51966 14.8691 2.5889 15.395C2.64082 15.7894 2.87379 16.193 3.33973 17C3.80568 17.807 4.03865 18.2106 4.35426 18.4527C4.77508 18.7756 5.30694 18.9181 5.83284 18.8489C6.07289 18.8173 6.31632 18.7186 6.65204 18.5412C7.14547 18.2804 7.73556 18.27 8.2189 18.549C8.70224 18.8281 8.98826 19.3443 9.00911 19.9021C9.02331 20.2815 9.05957 20.5417 9.15223 20.7654C9.35522 21.2554 9.74457 21.6448 10.2346 21.8478C10.6022 22 11.0681 22 12 22C12.9319 22 13.3978 22 13.7654 21.8478C14.2554 21.6448 14.6448 21.2554 14.8477 20.7654C14.9404 20.5417 14.9767 20.2815 14.9909 19.902C15.0117 19.3443 15.2977 18.8281 15.781 18.549C16.2643 18.2699 16.8544 18.2804 17.3479 18.5412C17.6836 18.7186 17.927 18.8172 18.167 18.8488C18.6929 18.9181 19.2248 18.7756 19.6456 18.4527C19.9612 18.2105 20.1942 17.807 20.6601 16.9999C21.1261 16.1929 21.3591 15.7894 21.411 15.395C21.4802 14.8691 21.3377 14.3372 21.0148 13.9164C20.8674 13.7243 20.6602 13.5628 20.3387 13.3608C19.8662 13.0639 19.5621 12.558 19.5621 11.9999C19.5621 11.4418 19.8662 10.9361 20.3387 10.6392C20.6603 10.4371 20.8675 10.2757 21.0149 10.0835C21.3378 9.66273 21.4803 9.13087 21.4111 8.60497C21.3592 8.21055 21.1262 7.80703 20.6602 7C20.1943 6.19297 19.9613 5.78945 19.6457 5.54727C19.2249 5.22436 18.693 5.08185 18.1671 5.15109C17.9271 5.18269 17.6837 5.28136 17.3479 5.4588C16.8545 5.71959 16.2644 5.73002 15.7811 5.45096C15.2977 5.17191 15.0117 4.65566 14.9909 4.09794C14.9767 3.71848 14.9404 3.45833 14.8477 3.23463C14.6448 2.74458 14.2554 2.35523 13.7654 2.15224Z\" stroke=\"currentColor\" stroke-width=\"1.5\"></path></svg>"), ps = {
+var ps = /* @__PURE__ */ Ki("<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\" focusable=\"false\" class=\"svelte-1pd6b7x\"><path d=\"M12 15C13.6569 15 15 13.6569 15 12C15 10.3431 13.6569 9 12 9C10.3431 9 9 10.3431 9 12C9 13.6569 10.3431 15 12 15Z\" stroke=\"currentColor\" stroke-width=\"1.5\"></path><path d=\"M13.7654 2.15224C13.3978 2 12.9319 2 12 2C11.0681 2 10.6022 2 10.2346 2.15224C9.74457 2.35523 9.35522 2.74458 9.15223 3.23463C9.05957 3.45834 9.0233 3.7185 9.00911 4.09799C8.98826 4.65568 8.70226 5.17189 8.21894 5.45093C7.73564 5.72996 7.14559 5.71954 6.65219 5.45876C6.31645 5.2813 6.07301 5.18262 5.83294 5.15102C5.30704 5.08178 4.77518 5.22429 4.35436 5.5472C4.03874 5.78938 3.80577 6.1929 3.33983 6.99993C2.87389 7.80697 2.64092 8.21048 2.58899 8.60491C2.51976 9.1308 2.66227 9.66266 2.98518 10.0835C3.13256 10.2756 3.3397 10.437 3.66119 10.639C4.1338 10.936 4.43789 11.4419 4.43786 12C4.43783 12.5581 4.13375 13.0639 3.66118 13.3608C3.33965 13.5629 3.13248 13.7244 2.98508 13.9165C2.66217 14.3373 2.51966 14.8691 2.5889 15.395C2.64082 15.7894 2.87379 16.193 3.33973 17C3.80568 17.807 4.03865 18.2106 4.35426 18.4527C4.77508 18.7756 5.30694 18.9181 5.83284 18.8489C6.07289 18.8173 6.31632 18.7186 6.65204 18.5412C7.14547 18.2804 7.73556 18.27 8.2189 18.549C8.70224 18.8281 8.98826 19.3443 9.00911 19.9021C9.02331 20.2815 9.05957 20.5417 9.15223 20.7654C9.35522 21.2554 9.74457 21.6448 10.2346 21.8478C10.6022 22 11.0681 22 12 22C12.9319 22 13.3978 22 13.7654 21.8478C14.2554 21.6448 14.6448 21.2554 14.8477 20.7654C14.9404 20.5417 14.9767 20.2815 14.9909 19.902C15.0117 19.3443 15.2977 18.8281 15.781 18.549C16.2643 18.2699 16.8544 18.2804 17.3479 18.5412C17.6836 18.7186 17.927 18.8172 18.167 18.8488C18.6929 18.9181 19.2248 18.7756 19.6456 18.4527C19.9612 18.2105 20.1942 17.807 20.6601 16.9999C21.1261 16.1929 21.3591 15.7894 21.411 15.395C21.4802 14.8691 21.3377 14.3372 21.0148 13.9164C20.8674 13.7243 20.6602 13.5628 20.3387 13.3608C19.8662 13.0639 19.5621 12.558 19.5621 11.9999C19.5621 11.4418 19.8662 10.9361 20.3387 10.6392C20.6603 10.4371 20.8675 10.2757 21.0149 10.0835C21.3378 9.66273 21.4803 9.13087 21.4111 8.60497C21.3592 8.21055 21.1262 7.80703 20.6602 7C20.1943 6.19297 19.9613 5.78945 19.6457 5.54727C19.2249 5.22436 18.693 5.08185 18.1671 5.15109C17.9271 5.18269 17.6837 5.28136 17.3479 5.4588C16.8545 5.71959 16.2644 5.73002 15.7811 5.45096C15.2977 5.17191 15.0117 4.65566 14.9909 4.09794C14.9767 3.71848 14.9404 3.45833 14.8477 3.23463C14.6448 2.74458 14.2554 2.35523 13.7654 2.15224Z\" stroke=\"currentColor\" stroke-width=\"1.5\"></path></svg>"), ms = {
 	hash: "svelte-1pd6b7x",
 	code: "svg.svelte-1pd6b7x {width:var(--size, var(--icon-size));height:var(--size, var(--icon-size));}"
 };
-function ms(e) {
-	ja(e, ps), q(e, fs());
+function hs(e) {
+	ja(e, ms), q(e, ps());
 }
-io(ms, {}, [], [], { mode: "open" });
+io(hs, {}, [], [], { mode: "open" });
 // src/lib/ContextMenu.svelte
-var hs = Xa(() => Z), gs = /* @__PURE__ */ K("<span class=\"filter-dot filter-dot--open svelte-jroghn\" slot=\"icon\" aria-hidden=\"true\"></span>"), _s = /* @__PURE__ */ K("<span class=\"filter-dot filter-dot--resolved svelte-jroghn\" slot=\"icon\" aria-hidden=\"true\"></span>"), vs = /* @__PURE__ */ K("<div class=\"context-menu-container svelte-jroghn\"><div class=\"context-menu-trigger svelte-jroghn\"><!></div> <div class=\"context-menu svelte-jroghn\" popover=\"auto\" role=\"menu\" aria-labelledby=\"context-menu-trigger\" id=\"context-menu\"><div class=\"menu-section svelte-jroghn\"><div class=\"menu-section-title svelte-jroghn\"> </div> <div class=\"filter-options svelte-jroghn\"><!> <!></div></div></div></div>"), ys = {
+var gs = Xa(() => Z), _s = /* @__PURE__ */ K("<span class=\"filter-dot filter-dot--open svelte-jroghn\" slot=\"icon\" aria-hidden=\"true\"></span>"), vs = /* @__PURE__ */ K("<span class=\"filter-dot filter-dot--resolved svelte-jroghn\" slot=\"icon\" aria-hidden=\"true\"></span>"), ys = /* @__PURE__ */ K("<div class=\"context-menu-container svelte-jroghn\"><div class=\"context-menu-trigger svelte-jroghn\"><!></div> <div class=\"context-menu svelte-jroghn\" popover=\"auto\" role=\"menu\" aria-labelledby=\"context-menu-trigger\" id=\"context-menu\"><div class=\"menu-section svelte-jroghn\"><div class=\"menu-section-title svelte-jroghn\"> </div> <div class=\"filter-options svelte-jroghn\"><!> <!></div></div></div></div>"), bs = {
 	hash: "svelte-jroghn",
 	code: ".context-menu-container.svelte-jroghn {bottom:var(--context-menu-container-bottom);right:var(--context-menu-container-right);z-index:var(--context-menu-container-z-index);position:absolute;}.context-menu-trigger.svelte-jroghn {width:var(--context-menu-trigger-size);height:var(--context-menu-trigger-size);border-radius:var(--context-menu-trigger-border-radius);justify-content:center;align-items:center;display:flex;}.context-menu.svelte-jroghn {background:var(--context-menu-background);border-radius:var(--context-menu-border-radius);box-shadow:var(--context-menu-shadow);padding:var(--context-menu-padding);min-width:var(--context-menu-min-width);border:0;margin:0;position:fixed;}.context-menu.svelte-jroghn::backdrop {background:var(--context-menu-backdrop-background);}.menu-section.svelte-jroghn {gap:var(--context-menu-section-gap);flex-direction:column;display:flex;}.menu-section-title.svelte-jroghn {font-size:var(--context-menu-title-font-size);font-weight:var(--context-menu-title-font-weight);color:var(--context-menu-title-color);margin-bottom:var(--context-menu-title-margin-bottom);text-transform:uppercase;letter-spacing:var(--context-menu-title-letter-spacing);padding:0;}.filter-options.svelte-jroghn {gap:var(--context-menu-filter-gap);flex-direction:column;display:flex;}.filter-dot.svelte-jroghn {width:var(--context-menu-filter-dot-size);height:var(--context-menu-filter-dot-size);border-radius:var(--context-menu-filter-dot-border-radius);margin-right:var(--context-menu-filter-dot-margin-right);display:inline-block;}.filter-dot--open.svelte-jroghn {background:var(--context-menu-filter-dot-open-background);}.filter-dot--resolved.svelte-jroghn {background:var(--context-menu-filter-dot-resolved-background);}"
 };
-function bs(e, t) {
-	Ge(t, !1), ja(e, ys);
+function xs(e, t) {
+	Ge(t, !1), ja(e, bs);
 	let n = /* @__PURE__ */ Et(), r = /* @__PURE__ */ Et(), i = () => {
 		V(n).matches(":popover-open") ? V(n).hidePopover() : (V(n).showPopover(), a());
 	}, a = () => {
@@ -3862,10 +3864,10 @@ function bs(e, t) {
 	}, o = () => {
 		V(n).hidePopover();
 	}, s = (e) => {
-		hs(hs().showResolvedOnly = e), o();
+		gs(gs().showResolvedOnly = e), o();
 	};
 	Ja();
-	var c = vs(), l = W(c), u = W(l);
+	var c = ys(), l = W(c), u = W(l);
 	{
 		let e = /* @__PURE__ */ gt(() => Q("ui.panel.menu.open", "Open menu")), t = /* @__PURE__ */ gt(() => V(n)?.matches(":popover-open") ? "true" : "false");
 		$(u, {
@@ -3881,14 +3883,14 @@ function bs(e, t) {
 			},
 			ariaControls: "context-menu",
 			$$slots: { icon: (e, t) => {
-				ms(e, { slot: "icon" });
+				hs(e, { slot: "icon" });
 			} }
 		});
 	}
 	D(l), Ka(l, (e) => j(r, e), () => V(r));
 	var d = G(l, 2), f = W(d), p = W(f), m = qr(p, !0), h = G(p, 2), g = W(h);
 	{
-		let e = /* @__PURE__ */ gt(() => hs().showResolvedOnly ? "" : "button--menu-item-active"), t = /* @__PURE__ */ gt(() => hs().showResolvedOnly ? Q("ui.panel.filter.open.inactive", "Show open comments") : Q("ui.panel.filter.open.active", "Show open comments (currently selected)"));
+		let e = /* @__PURE__ */ gt(() => gs().showResolvedOnly ? "" : "button--menu-item-active"), t = /* @__PURE__ */ gt(() => gs().showResolvedOnly ? Q("ui.panel.filter.open.inactive", "Show open comments") : Q("ui.panel.filter.open.active", "Show open comments (currently selected)"));
 		$(g, {
 			get style() {
 				return `button--menu-item ${V(e) ?? ""}`;
@@ -3905,14 +3907,14 @@ function bs(e, t) {
 			$$slots: {
 				default: !0,
 				icon: (e, t) => {
-					q(e, gs());
+					q(e, _s());
 				}
 			}
 		});
 	}
 	var _ = G(g, 2);
 	{
-		let e = /* @__PURE__ */ gt(() => hs().showResolvedOnly ? "button--menu-item-active" : ""), t = /* @__PURE__ */ gt(() => hs().showResolvedOnly ? Q("ui.panel.filter.resolved.active", "Show resolved comments (currently selected)") : Q("ui.panel.filter.resolved.inactive", "Show resolved comments"));
+		let e = /* @__PURE__ */ gt(() => gs().showResolvedOnly ? "button--menu-item-active" : ""), t = /* @__PURE__ */ gt(() => gs().showResolvedOnly ? Q("ui.panel.filter.resolved.active", "Show resolved comments (currently selected)") : Q("ui.panel.filter.resolved.inactive", "Show resolved comments"));
 		$(_, {
 			get style() {
 				return `button--menu-item ${V(e) ?? ""}`;
@@ -3929,30 +3931,30 @@ function bs(e, t) {
 			$$slots: {
 				default: !0,
 				icon: (e, t) => {
-					q(e, _s());
+					q(e, vs());
 				}
 			}
 		});
 	}
 	D(h), D(f), D(d), Ka(d, (e) => j(n, e), () => V(n)), D(c), L((e) => J(m, e), [() => Q("ui.panel.menu.filter.title", "Show Comments")]), q(e, c), Ke();
 }
-io(bs, {}, [], [], { mode: "open" });
+io(xs, {}, [], [], { mode: "open" });
 // src/lib/Icon/IconChat.svelte
-var xs = /* @__PURE__ */ Ki("<svg width=\"25\" height=\"25\" viewBox=\"0 0 25 25\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\" focusable=\"false\" class=\"svelte-7n587w\"><path d=\"M12.5 22.5C18.0228 22.5 22.5 18.0228 22.5 12.5C22.5 6.97715 18.0228 2.5 12.5 2.5C6.97715 2.5 2.5 6.97715 2.5 12.5C2.5 14.0997 2.87562 15.6116 3.54346 16.9525C3.72094 17.3088 3.78001 17.7161 3.67712 18.1006L3.08151 20.3267C2.82295 21.293 3.70701 22.177 4.67335 21.9185L6.89939 21.3229C7.28393 21.22 7.69121 21.2791 8.04753 21.4565C9.38837 22.1244 10.9003 22.5 12.5 22.5Z\" stroke=\"currentColor\" stroke-width=\"1.5\"></path><path d=\"M8.5 11H16.5\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"></path><path d=\"M8.5 14.5H14\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"></path></svg>"), Ss = {
+var Ss = /* @__PURE__ */ Ki("<svg width=\"25\" height=\"25\" viewBox=\"0 0 25 25\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\" focusable=\"false\" class=\"svelte-7n587w\"><path d=\"M12.5 22.5C18.0228 22.5 22.5 18.0228 22.5 12.5C22.5 6.97715 18.0228 2.5 12.5 2.5C6.97715 2.5 2.5 6.97715 2.5 12.5C2.5 14.0997 2.87562 15.6116 3.54346 16.9525C3.72094 17.3088 3.78001 17.7161 3.67712 18.1006L3.08151 20.3267C2.82295 21.293 3.70701 22.177 4.67335 21.9185L6.89939 21.3229C7.28393 21.22 7.69121 21.2791 8.04753 21.4565C9.38837 22.1244 10.9003 22.5 12.5 22.5Z\" stroke=\"currentColor\" stroke-width=\"1.5\"></path><path d=\"M8.5 11H16.5\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"></path><path d=\"M8.5 14.5H14\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"></path></svg>"), Cs = {
 	hash: "svelte-7n587w",
 	code: "svg.svelte-7n587w {width:var(--size, var(--icon-size));height:var(--size, var(--icon-size));}"
 };
-function Cs(e) {
-	ja(e, Ss), q(e, xs());
+function ws(e) {
+	ja(e, Cs), q(e, Ss());
 }
-io(Cs, {}, [], [], { mode: "open" });
+io(ws, {}, [], [], { mode: "open" });
 // src/lib/Panel.svelte
-var ws = /* @__PURE__ */ K("<li class=\"no-threads svelte-f3p84p\"><p> </p></li>"), Ts = /* @__PURE__ */ K("<li class=\"svelte-f3p84p\"><!></li>"), Es = /* @__PURE__ */ K("<dialog><header class=\"svelte-f3p84p\"><!></header> <ul class=\"threads svelte-f3p84p\" data-lenis-prevent=\"\"><!></ul> <!></dialog>"), Ds = {
+var Ts = /* @__PURE__ */ K("<li class=\"no-threads svelte-f3p84p\"><p> </p></li>"), Es = /* @__PURE__ */ K("<li class=\"svelte-f3p84p\"><!></li>"), Ds = /* @__PURE__ */ K("<dialog><header class=\"svelte-f3p84p\"><!></header> <ul class=\"threads svelte-f3p84p\" data-lenis-prevent=\"\"><!></ul> <!></dialog>"), Os = {
 	hash: "svelte-f3p84p",
 	code: ".panel.svelte-f3p84p {position:var(--panel-position);right:var(--panel-right);top:var(--panel-top);transform:var(--panel-transform-closed);width:var(--panel-width);max-width:none;height:var(--panel-height);color:var(--panel-color);border-radius:var(--panel-border-radius);border-top-left-radius:var(--panel-border-top-left-radius);transition:var(--panel-transition);z-index:var(--panel-z-index);cursor:auto;background:none;border:0;flex-direction:column;justify-content:flex-start;align-items:flex-start;margin:0;padding:0;display:flex;bottom:auto;left:auto;}\n\n@media screen and (width <= 600px) {.panel.svelte-f3p84p {width:var(--panel-mobile-width);}\n}.panel.svelte-f3p84p header:where(.svelte-f3p84p) {transform:var(--panel-header-transform-closed);border-top-left-radius:var(--panel-header-border-radius);border-bottom-left-radius:var(--panel-header-border-radius);gap:var(--panel-header-gap);backdrop-filter:var(--panel-header-backdrop-filter);background:var(--panel-header-background);box-shadow:var(--shadow-l), var(--shadow-light-edge),\n        var(--shadow-dark-edge);transition:transform var(--transition-duration) var(--transition-easing);border-top-right-radius:0;border-bottom-right-radius:0;flex-direction:column;display:flex;position:absolute;}.panel.open.svelte-f3p84p {transform:var(--panel-transform-open);box-shadow:var(--panel-shadow);}.panel.open.svelte-f3p84p header:where(.svelte-f3p84p) {transform:var(--panel-header-transform-open);}.panel.svelte-f3p84p header:where(.svelte-f3p84p):hover, .panel.svelte-f3p84p header:where(.svelte-f3p84p):focus-visible {transform:var(--panel-header-transform-hover);}.threads.svelte-f3p84p {overscroll-behavior:contain;padding:var(--panel-threads-padding);box-sizing:border-box;background-color:var(--panel-threads-background);width:100%;backdrop-filter:var(--panel-threads-backdrop);z-index:2;border-radius:var(--panel-threads-border-radius);border-top-left-radius:var(--panel-threads-border-top-left-radius);scrollbar-width:var(--panel-threads-scrollbar-width);scrollbar-gutter:stable;flex-direction:column;flex:100%;margin:0;list-style:none;display:flex;overflow-y:auto;}.threads.svelte-f3p84p li:where(.svelte-f3p84p) + li:where(.svelte-f3p84p) {margin-top:var(--panel-threads-item-margin);}.threads.svelte-f3p84p .no-threads:where(.svelte-f3p84p) {text-align:center;padding:var(--panel-no-threads-padding);font-size:var(--panel-no-threads-font-size);color:var(--panel-no-threads-color);margin-block:auto;}"
 };
-function Os(e, t) {
-	Ge(t, !0), ja(e, Ds);
+function ks(e, t) {
+	Ge(t, !0), ja(e, Os);
 	let n = X(t, "scrollIntoView", 7), r = X(t, "handleSubmit", 7), i = X(t, "cancel", 7), a, o = /* @__PURE__ */ ht(() => Z.showResolvedOnly ? Mo.comments.filter((e) => e.status === "RESOLVED") : Mo.comments.filter((e) => e.status === "OPEN"));
 	dn(() => {
 		a && (Z.open && !a.open ? a.show() : !Z.open && a.open && a.close());
@@ -3984,7 +3986,7 @@ function Os(e, t) {
 		set cancel(e) {
 			i(e), I();
 		}
-	}, l = Es();
+	}, l = Ds();
 	let u;
 	var d = W(l), f = W(d);
 	{
@@ -3996,22 +3998,22 @@ function Os(e, t) {
 				return V(e);
 			},
 			$$slots: { icon: (e, t) => {
-				Cs(e, { slot: "icon" });
+				ws(e, { slot: "icon" });
 			} }
 		});
 	}
 	D(d);
 	var p = G(d, 2), m = W(p), h = (e) => {
-		var t = ws(), n = qr(W(t), !0);
+		var t = Ts(), n = qr(W(t), !0);
 		D(t), L((e) => J(n, e), [() => Q("ui.panel.no.comments", "No comments yet.")]), q(e, t);
 	}, g = (e) => {
-		var t = ws(), n = qr(W(t), !0);
+		var t = Ts(), n = qr(W(t), !0);
 		D(t), L((e) => J(n, e), [() => Q("ui.panel.no.resolved", "No resolved comments yet.")]), q(e, t);
 	}, _ = (e) => {
 		var t = Ji();
 		Ca(Kr(t), 17, () => V(o), (e) => e.id, (e, t) => {
-			var a = Ts();
-			ds(W(a), {
+			var a = Es();
+			fs(W(a), {
 				get comment() {
 					return V(t);
 				},
@@ -4029,34 +4031,34 @@ function Os(e, t) {
 	};
 	return la(m, (e) => {
 		V(o).length === 0 ? e(h) : V(o).length === 0 && Z.showResolvedOnly ? e(g, 1) : e(_, -1);
-	}), D(p), bs(G(p, 2), {}), D(l), Ka(l, (e) => a = e, () => a), L(() => {
+	}), D(p), xs(G(p, 2), {}), D(l), Ka(l, (e) => a = e, () => a), L(() => {
 		u = Ma(l, 1, "panel svelte-f3p84p", null, u, { open: Z.open }), p.inert = !Z.open;
 	}), Ni("close", l, s), q(e, l), Ke(c);
 }
-io(Os, {
+io(ks, {
 	scrollIntoView: {},
 	handleSubmit: {},
 	cancel: {}
 }, [], [], { mode: "open" });
 // src/composables/useGenerateSelector.ts
-function ks(e) {
+function As(e) {
 	let t = e.target;
 	if (!t) throw Error("No target element found in event");
-	let n = As();
+	let n = js();
 	for (let e of n) try {
 		let n = e.generator(t);
-		if (n && Is(n, t)) return n;
+		if (n && Ls(n, t)) return n;
 	} catch (t) {
 		console.warn(`Strategy ${e.name} failed:`, t);
 	}
-	return Ms(t);
+	return Ns(t);
 }
-function As() {
+function js() {
 	return [
 		{
 			name: "ID",
 			priority: 1,
-			generator: (e) => e.id && Rs(e.id) ? `#${CSS.escape(e.id)}` : null
+			generator: (e) => e.id && zs(e.id) ? `#${CSS.escape(e.id)}` : null
 		},
 		{
 			name: "Unique Attributes",
@@ -4071,7 +4073,7 @@ function As() {
 					let n = e.getAttribute(t);
 					if (n) {
 						let r = `${e.tagName.toLowerCase()}[${t}="${CSS.escape(n)}"]`;
-						if (Ls(r)) return r;
+						if (Rs(r)) return r;
 					}
 				}
 				return null;
@@ -4096,7 +4098,7 @@ function As() {
 				}
 				if (n.length > 1) {
 					let e = n.join("");
-					if (Ls(e)) return e;
+					if (Rs(e)) return e;
 				}
 				return null;
 			}
@@ -4115,7 +4117,7 @@ function As() {
 					let t = e.getAttribute(r);
 					if (t && t.length > 0) {
 						let e = `${n}[${r}="${CSS.escape(t)}"]`;
-						if (Ls(e)) return e;
+						if (Rs(e)) return e;
 					}
 				}
 				return null;
@@ -4125,16 +4127,16 @@ function As() {
 			name: "Class Combinations",
 			priority: 5,
 			generator: (e) => {
-				let t = js(e);
+				let t = Ms(e);
 				if (t.length === 0) return null;
 				let n = e.tagName.toLowerCase();
 				for (let e of t) {
 					let t = `${n}.${CSS.escape(e)}`;
-					if (Ls(t)) return t;
+					if (Rs(t)) return t;
 				}
 				if (t.length >= 2) {
 					let e = `${n}${t.slice(0, 3).map((e) => `.${CSS.escape(e)}`).join("")}`;
-					if (Ls(e)) return e;
+					if (Rs(e)) return e;
 				}
 				return null;
 			}
@@ -4145,24 +4147,24 @@ function As() {
 			generator: (e) => {
 				let t = e.parentElement;
 				if (!t) return null;
-				let n = Ns(t);
+				let n = Ps(t);
 				if (!n) return null;
-				let r = e.tagName.toLowerCase(), i = Fs(e);
+				let r = e.tagName.toLowerCase(), i = Is(e);
 				if (i > 0) {
 					let e = `${n} > ${r}:nth-of-type(${i})`;
-					if (Ls(e)) return e;
+					if (Rs(e)) return e;
 				}
-				let a = js(e);
+				let a = Ms(e);
 				if (a.length > 0) {
 					let e = `${n} > ${r}.${CSS.escape(a[0])}`;
-					if (Ls(e)) return e;
+					if (Rs(e)) return e;
 				}
 				return null;
 			}
 		}
 	];
 }
-function js(e) {
+function Ms(e) {
 	let t = Array.from(e.classList), n = [
 		/^(is-|has-|js-)/,
 		/^(active|disabled|loading|selected|hover|focus)/,
@@ -4173,19 +4175,19 @@ function js(e) {
 	];
 	return t.filter((e) => !n.some((t) => t.test(e)));
 }
-function Ms(e) {
+function Ns(e) {
 	let t = [], n = e;
 	for (; n && n !== document.body && t.length < 5;) {
-		let e = Ps(n);
+		let e = Fs(n);
 		t.unshift(e);
 		let r = t.join(" > ");
-		if (Ls(r)) return r;
+		if (Rs(r)) return r;
 		n = n.parentElement;
 	}
 	return t.join(" > ");
 }
-function Ns(e) {
-	if (e.id && Rs(e.id)) return `#${CSS.escape(e.id)}`;
+function Ps(e) {
+	if (e.id && zs(e.id)) return `#${CSS.escape(e.id)}`;
 	for (let t of [
 		"data-testid",
 		"data-id",
@@ -4194,23 +4196,23 @@ function Ns(e) {
 		let n = e.getAttribute(t);
 		if (n) return `[${t}="${CSS.escape(n)}"]`;
 	}
-	let t = e.tagName.toLowerCase(), n = js(e);
+	let t = e.tagName.toLowerCase(), n = Ms(e);
 	return n.length > 0 ? `${t}.${CSS.escape(n[0])}` : null;
 }
-function Ps(e) {
+function Fs(e) {
 	let t = e.tagName.toLowerCase();
-	if (e.id && Rs(e.id)) return `#${CSS.escape(e.id)}`;
-	let n = js(e);
+	if (e.id && zs(e.id)) return `#${CSS.escape(e.id)}`;
+	let n = Ms(e);
 	if (n.length > 0) return `${t}.${CSS.escape(n[0])}`;
-	let r = Fs(e);
+	let r = Is(e);
 	return r > 1 ? `${t}:nth-of-type(${r})` : t;
 }
-function Fs(e) {
+function Is(e) {
 	let t = 1, n = e.previousElementSibling;
 	for (; n;) n.tagName === e.tagName && t++, n = n.previousElementSibling;
 	return t;
 }
-function Is(e, t) {
+function Ls(e, t) {
 	try {
 		let n = document.querySelectorAll(e);
 		return n.length === 1 && n[0] === t;
@@ -4218,14 +4220,14 @@ function Is(e, t) {
 		return console.warn(`Invalid selector: ${e}`, t), !1;
 	}
 }
-function Ls(e) {
+function Rs(e) {
 	try {
 		return document.querySelectorAll(e).length === 1;
 	} catch {
 		return !1;
 	}
 }
-function Rs(e) {
+function zs(e) {
 	return ![
 		/^[a-f0-9]{8,}$/,
 		/^(ember|react|vue)[0-9]+/,
@@ -4234,16 +4236,16 @@ function Rs(e) {
 	].some((t) => t.test(e));
 }
 // src/composables/getSelectorOffset.ts
-var zs = (e, t) => {
+var Bs = (e, t) => {
 	let n = e.pageX, r = e.pageY, i = t.getBoundingClientRect(), a = i.left + window.scrollX, o = i.top + window.scrollY, s = n - a, c = r - o, l = s / t.offsetWidth * 100, u = c / t.offsetHeight * 100;
 	return l = Number(l.toFixed(2)), u = Number(u.toFixed(2)), {
 		selectorOffsetX: l,
 		selectorOffsetY: u
 	};
-}, Bs = (e) => {
-	let t = ks(e), n = document.querySelector(t);
+}, Vs = (e) => {
+	let t = As(e), n = document.querySelector(t);
 	if (!n) return;
-	let { selectorOffsetX: r, selectorOffsetY: i } = zs(e, n), a = e.pageX, o = e.pageY;
+	let { selectorOffsetX: r, selectorOffsetY: i } = Bs(e, n), a = e.pageX, o = e.pageY;
 	return a = Number(a.toFixed(2)), o = Number(o.toFixed(2)), {
 		selector: t,
 		selectorOffsetX: r,
@@ -4251,33 +4253,33 @@ var zs = (e, t) => {
 		pagePositionX: a,
 		pagePositionY: o
 	};
-}, Vs = () => {
+}, Hs = () => {
 	let e = document.body, t = document.documentElement;
 	return Math.max(e.scrollWidth, e.offsetWidth, t.clientWidth, t.scrollWidth, t.offsetWidth);
-}, Hs = (e, t) => {
+}, Us = (e, t) => {
 	let n = 0, r = 0;
 	if (!e || !t) return {
 		left: n,
 		top: r
 	};
 	n = e.pagePositionX, r = e.pagePositionY;
-	let i = t.offsetWidth, a = t.offsetHeight, o = Vs(), s = ko();
+	let i = t.offsetWidth, a = t.offsetHeight, o = Hs(), s = ko();
 	return n + i > o && (n = o - i), r + a > s && (r = s - a), n = Math.max(0, n), r = Math.max(0, r), {
 		left: n,
 		top: r
 	};
-}, Us = /* @__PURE__ */ K("<dialog><!></dialog>"), Ws = {
+}, Ws = /* @__PURE__ */ K("<dialog><!></dialog>"), Gs = {
 	hash: "svelte-grdie4",
 	code: "dialog.svelte-grdie4 {--loop-textarea-font-size: var(--comment-dialog-textarea-font-size);position:var(--comment-dialog-position);top:var(--top);left:var(--left);max-width:var(--comment-dialog-max-width);border-radius:var(--comment-dialog-border-radius);visibility:hidden;width:100%;max-height:none;box-shadow:var(--comment-dialog-shadow);border:0;margin:0;padding:0;overflow:hidden;}dialog.is-visible.svelte-grdie4 {visibility:visible;}dialog.svelte-grdie4::backdrop {background-color:var(--comment-dialog-backdrop-background);}"
 };
-function Gs(e, t) {
-	Ge(t, !0), ja(e, Ws);
+function Ks(e, t) {
+	Ge(t, !0), ja(e, Gs);
 	let n = X(t, "handleSubmit", 7), r = X(t, "showModal", 7), i = X(t, "newMarker", 7), a = X(t, "cancel", 7), o, s = /* @__PURE__ */ A(Ir({
 		left: 0,
 		top: 0
 	})), c = /* @__PURE__ */ A(!1);
 	dn(() => {
-		r() ? (o.showModal(), j(s, Hs(i(), o), !0), j(c, !0), Ar().then(() => o.querySelector("textarea")?.focus())) : (o.close(), j(c, !1));
+		r() ? (o.showModal(), j(s, Us(i(), o), !0), j(c, !0), Ar().then(() => o.querySelector("textarea")?.focus())) : (o.close(), j(c, !1));
 	});
 	var l = {
 		get handleSubmit() {
@@ -4304,7 +4306,7 @@ function Gs(e, t) {
 		set cancel(e) {
 			a(e), I();
 		}
-	}, u = Us();
+	}, u = Ws();
 	let d;
 	return Yo(W(u), {
 		get handleSubmit() {
@@ -4319,19 +4321,19 @@ function Gs(e, t) {
 		a()?.apply(this, e);
 	}), q(e, u), Ke(l);
 }
-io(Gs, {
+io(Ks, {
 	handleSubmit: {},
 	showModal: {},
 	newMarker: {},
 	cancel: {}
 }, [], [], { mode: "open" });
 // src/lib/WelcomeDialog.svelte
-var Ks = /* @__PURE__ */ K("<h2 class=\"svelte-1skdvhb\"> </h2> <p class=\"welcome-text svelte-1skdvhb\"> </p>", 1), qs = /* @__PURE__ */ K("<div><div class=\"input\"><input type=\"text\" required=\"\" class=\"svelte-1skdvhb\"/></div></div>"), Js = /* @__PURE__ */ K("<dialog class=\"svelte-1skdvhb\"><form class=\"svelte-1skdvhb\"><!> <!> <footer class=\"svelte-1skdvhb\"><!> <!></footer></form></dialog>"), Ys = {
+var qs = /* @__PURE__ */ K("<h2 class=\"svelte-1skdvhb\"> </h2> <p class=\"welcome-text svelte-1skdvhb\"> </p>", 1), Js = /* @__PURE__ */ K("<div><div class=\"input\"><input type=\"text\" required=\"\" class=\"svelte-1skdvhb\"/></div></div>"), Ys = /* @__PURE__ */ K("<dialog class=\"svelte-1skdvhb\"><form class=\"svelte-1skdvhb\"><!> <!> <footer class=\"svelte-1skdvhb\"><!> <!></footer></form></dialog>"), Xs = {
 	hash: "svelte-1skdvhb",
 	code: "dialog.svelte-1skdvhb {backdrop-filter:var(--welcome-dialog-backdrop-filter);border:var(--welcome-dialog-border);border-radius:var(--welcome-dialog-border-radius);box-shadow:var(--welcome-dialog-shadow);width:100%;max-width:var(--welcome-dialog-max-width);background:var(--welcome-dialog-background);padding:0;}dialog.svelte-1skdvhb::backdrop {background:var(--welcome-dialog-backdrop-background);backdrop-filter:var(--welcome-dialog-backdrop-backdrop-filter);}form.svelte-1skdvhb {padding:var(--welcome-dialog-form-padding);}h2.svelte-1skdvhb {margin:var(--welcome-dialog-title-margin);font-size:var(--welcome-dialog-title-font-size);color:var(--welcome-dialog-title-color);font-weight:var(--welcome-dialog-title-font-weight);}.welcome-text.svelte-1skdvhb {margin:var(--welcome-dialog-text-margin);font-size:var(--welcome-dialog-text-font-size);color:var(--welcome-dialog-text-color);line-height:var(--welcome-dialog-text-line-height);}.name-section.svelte-1skdvhb {margin-bottom:var(--welcome-dialog-name-section-margin);}.name-section.no-welcome.svelte-1skdvhb {border-top:none;padding-top:0;}input.svelte-1skdvhb {border:var(--welcome-dialog-input-border);border-radius:var(--welcome-dialog-input-border-radius);width:100%;padding:var(--welcome-dialog-input-padding);box-sizing:border-box;font-family:var(--welcome-dialog-input-font-family);font-size:var(--welcome-dialog-input-font-size);color:var(--welcome-dialog-input-color);background:var(--welcome-dialog-input-background);}input.svelte-1skdvhb:focus-visible {outline-color:var(--welcome-dialog-input-outline-color);outline-offset:var(--welcome-dialog-input-outline-offset);}footer.svelte-1skdvhb {gap:var(--welcome-dialog-footer-gap);display:flex;}footer.svelte-1skdvhb button {flex:1;}"
 };
-function Xs(e, t) {
-	Ge(t, !0), ja(e, Ys);
+function Zs(e, t) {
+	Ge(t, !0), ja(e, Xs);
 	let n = X(t, "headline", 7), r = X(t, "text", 7), i = X(t, "authenticated", 7), a = X(t, "welcomeEnabled", 7, !0), o = X(t, "onDismiss", 7), s, c = /* @__PURE__ */ A(""), l = /* @__PURE__ */ A(!1), u = () => s?.showModal(), d = () => s?.close();
 	async function f(e) {
 		if (e.preventDefault(), i()) o()?.(), s?.close();
@@ -4385,8 +4387,8 @@ function Xs(e, t) {
 		set onDismiss(e) {
 			o(e), I();
 		}
-	}, g = Js(), _ = W(g), v = W(_), y = (e) => {
-		var t = Ks(), i = Kr(t), a = qr(i, !0), o = qr(G(i, 2), !0);
+	}, g = Ys(), _ = W(g), v = W(_), y = (e) => {
+		var t = qs(), i = Kr(t), a = qr(i, !0), o = qr(G(i, 2), !0);
 		L(() => {
 			J(a, n()), J(o, r());
 		}), q(e, t);
@@ -4395,7 +4397,7 @@ function Xs(e, t) {
 		a() && e(y);
 	});
 	var b = G(v, 2), x = (e) => {
-		var t = qs();
+		var t = Js();
 		let n;
 		var r = W(t), i = W(r);
 		Ra(i), D(r), D(t), L((e) => {
@@ -4438,7 +4440,7 @@ function Xs(e, t) {
 		$$slots: { default: !0 }
 	}), D(ee), D(_), D(g), Ka(g, (e) => s = e, () => s), Ni("close", g, m), Ni("submit", _, f), q(e, g), Ke(h);
 }
-io(Xs, {
+io(Zs, {
 	headline: {},
 	text: {},
 	authenticated: {},
@@ -4446,12 +4448,12 @@ io(Xs, {
 	onDismiss: {}
 }, [], ["showModal", "close"], { mode: "open" });
 // src/App.svelte
-var Zs = /* @__PURE__ */ K("<!> <!> <!> <!>", 1), Qs = /* @__PURE__ */ K("<!> <!>", 1), $s = {
+var Qs = /* @__PURE__ */ K("<!> <!> <!> <!>", 1), $s = /* @__PURE__ */ K("<!> <!>", 1), ec = {
 	hash: "svelte-1n46o8q",
 	code: ".marker {position:var(--marker-position);z-index:var(--marker-z-index);transform:var(--marker-transform);border-radius:var(--marker-border-radius);}.marker--pulse {\n  animation: 1.5s ease-in-out infinite kirby-loop-pulse;}\n\n@keyframes kirby-loop-pulse {\n  0% {\n    box-shadow: 0 0 0 0 var(--color-accent),\n        0 0 0 0 #8080804d,\n        0 0 0 0 #80808033;\n  }\n\n  30% {\n    box-shadow: 0 0 0 8px #0000, 0 0 #8080804d, 0 0 #80808033;\n  }\n\n  60% {\n    box-shadow: 0 0 0 8px #80808026, 0 0 0 12px #0000, 0 0 #80808033;\n  }\n\n  100% {\n    box-shadow: 0 0 0 16px #0000, 0 0 0 12px #0000, 0 0 0 8px #0000;\n  }\n}"
 };
-function ec(e, t) {
-	Ge(t, !0), ja(e, $s);
+function tc(e, t) {
+	Ge(t, !0), ja(e, ec);
 	let n = X(t, "position", 7), r = X(t, "language", 7), i = X(t, "pageId", 7), a = X(t, "authenticated", 7), o = X(t, "welcome-enabled", 7), s = X(t, "welcome-headline", 7), c = X(t, "welcome-text", 7), l = X(t, "translations", 7), u = /* @__PURE__ */ A(!1), d = /* @__PURE__ */ A(!1), f, p = /* @__PURE__ */ ht(() => a() === "true"), m = /* @__PURE__ */ ht(() => o() === "true"), h = /* @__PURE__ */ ht(() => Mo.comments.filter((e) => e.status !== "RESOLVED")), g = "loop-welcome-dismissed", _ = () => V(p) ? sessionStorage.getItem(g) === "true" : !1, v = () => {
 		V(p) && sessionStorage.setItem(g, "true");
 	}, y = /* @__PURE__ */ A(null), b = (e) => {
@@ -4491,7 +4493,7 @@ function ec(e, t) {
 			f?.showModal();
 			return;
 		}
-		let r = Bs(e);
+		let r = Vs(e);
 		r && (j(y, r, !0), j(d, !0));
 	}, ne = () => {
 		j(d, !1), Ko();
@@ -4574,10 +4576,10 @@ function ec(e, t) {
 		set translations(e) {
 			l(e), I();
 		}
-	}, ie = Qs();
+	}, ie = $s();
 	Ni("click", Rr, te);
 	var ae = Kr(ie), oe = (e) => {
-		var t = Zs(), r = Kr(t);
+		var t = Qs(), r = Kr(t);
 		To(r, {
 			get position() {
 				return n();
@@ -4587,7 +4589,7 @@ function ec(e, t) {
 			}
 		});
 		var i = G(r, 2);
-		Os(i, {
+		ks(i, {
 			scrollIntoView: b,
 			handleSubmit: re,
 			cancel: ne
@@ -4600,7 +4602,7 @@ function ec(e, t) {
 				},
 				selectComment: ee
 			});
-		}), Gs(G(a, 2), {
+		}), Ks(G(a, 2), {
 			handleSubmit: re,
 			get showModal() {
 				return V(d);
@@ -4617,7 +4619,7 @@ function ec(e, t) {
 	var w = G(ae, 2);
 	{
 		let e = /* @__PURE__ */ ht(() => s() || ""), t = /* @__PURE__ */ ht(() => c() || "");
-		Ka(Xs(w, {
+		Ka(Zs(w, {
 			get headline() {
 				return V(e);
 			},
@@ -4635,7 +4637,7 @@ function ec(e, t) {
 	}
 	return q(e, ie), Ke(C);
 }
-customElements.define("kirby-loop", io(ec, {
+customElements.define("kirby-loop", io(tc, {
 	position: {},
 	language: {},
 	pageId: {},
@@ -4646,5 +4648,5 @@ customElements.define("kirby-loop", io(ec, {
 	translations: {}
 }, [], [], { mode: "open" }));
 // src/main.ts
-var tc = ec;
-export { tc as default };
+var nc = tc;
+export { nc as default };
