@@ -1,5 +1,11 @@
 # Changelog
 
+## [2.0.1](///compare/v2.0.0...v2.0.1) (2026-12-03)
+
+### Bug Fixes
+
+* decode html entities correctly cb2dcf2
+
 ## [2.0.0](///compare/v1.2.0...v2.0.0) (2026-11-25)
 
 ### Features
